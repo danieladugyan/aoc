@@ -16,7 +16,7 @@ type p struct {
 
 func main() {
 	data, _ := os.ReadFile("input.txt")
-	nums := strings.Split(string(data), "\n")
+	nums := strings.Split(strings.TrimSpace(string(data)), "\n")
 
 	m := make(map[int]int)
 	for _, v := range nums {
@@ -30,7 +30,7 @@ func main() {
 	}
 
 	slices.SortFunc(xs, func(a, b p) int {
-		return -cmp.Compare(a.v, b.v)
+		return cmp.Compare(a.v, b.v)
 	})
 
 	top := xs[:3]
