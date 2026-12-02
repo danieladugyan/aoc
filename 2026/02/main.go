@@ -16,16 +16,34 @@ func main() {
 	for i, v := range waypoints {
 		pos[v] = i
 	}
+	counts := make(map[int]int)
+	for _, d := range program {
+		counts[pos[d]] += 1
+	}
 
 	sum := 0
 	curr := 0
-	for _, d := range program {
-		next := pos[d]
+	next := 0
+
+	streak := 0
+	for {
+		if counts[next] == 0 {
+			next = next - 1
+			if next < 0 {
+				next += 6
+			}
+			streak += 1
+			if streak < n {
+				continue
+			} else {
+				break
+			}
+		}
+		counts[next] -= 1
 		cost := next - curr
 		if cost <= 0 {
 			cost += 6
 		}
-		// fmt.Printf("curr = %d, next = %d, cost = %d, sum = %d\n", curr, next, cost, sum)
 		sum += cost
 		curr = next
 	}
